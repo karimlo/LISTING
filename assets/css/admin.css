@@ -1,0 +1,400 @@
+/**
+ * Category Grid Builder Admin Styles
+ *
+ * Styles for the admin interface including tabs, forms, and preview.
+ */
+
+/* Tab Interface */
+.zl-tabs-wrap {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.zl-tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 12px;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 10;
+    border-radius: 10px 10px 0 0;
+}
+
+.zl-tab {
+    appearance: none;
+    border: 1px solid #e5e7eb;
+    background: #f7f7fb;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    color: #374151;
+}
+
+.zl-tab:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+}
+
+.zl-tab.active {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+/* Panel Content */
+.zl-panels {
+    padding: 20px;
+}
+
+.zl-panel {
+    display: none;
+}
+
+.zl-panel.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Grid Layouts */
+.zl-grid2,
+.zl-grid3 {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.zl-grid2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.zl-grid3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.zl-colspan2 {
+    grid-column: 1 / -1;
+}
+
+/* Form Elements */
+.zl-label {
+    display: block;
+    font-weight: 600;
+    margin: 4px 0 8px;
+    color: #374151;
+    font-size: 14px;
+}
+
+.zl-panels label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.zl-panels input[type="text"],
+.zl-panels input[type="number"],
+.zl-panels select,
+.zl-panels textarea {
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zl-panels input[type="text"]:focus,
+.zl-panels input[type="number"]:focus,
+.zl-panels select:focus,
+.zl-panels textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.zl-panels input.error {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* Checkbox Groups */
+.zl-checks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    padding: 16px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.zl-checks label {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 8px !important;
+    font-weight: 400 !important;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.zl-checks label:hover {
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.zl-checks label.selected {
+    background: rgba(37, 99, 235, 0.1);
+    color: #1d4ed8;
+    font-weight: 600 !important;
+}
+
+.zl-checks input[type="checkbox"] {
+    margin: 0 !important;
+}
+
+.zl-checks input[type="checkbox"]:checked + span {
+    font-weight: 600;
+}
+
+.zl-checks .zl-added {
+    background: rgba(34, 197, 94, 0.1);
+    color: #059669;
+}
+
+/* Field Selection Sections */
+.zl-field-section {
+    margin-bottom: 32px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.zl-field-section:last-child {
+    margin-bottom: 0;
+}
+
+.zl-section-title {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.zl-section-title::before {
+    content: '';
+    width: 4px;
+    height: 16px;
+    background: #2563eb;
+    border-radius: 2px;
+}
+
+.zl-field-type {
+    font-size: 11px;
+    font-weight: 500;
+    color: #6b7280;
+    background: #f3f4f6;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: auto;
+}
+
+/* Layout Options */
+.zl-layout-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.zl-layout-option {
+    display: flex !important;
+    flex-direction: column !important;
+    cursor: pointer;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0 !important;
+    transition: all 0.2s ease;
+    background: #fff;
+    overflow: hidden;
+}
+
+.zl-layout-option:hover {
+    border-color: #d1d5db;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.zl-layout-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.zl-layout-option input[type="radio"]:checked + .zl-layout-preview {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.zl-layout-option input[type="radio"]:checked + .zl-layout-preview .zl-layout-icon {
+    background: #2563eb;
+}
+
+.zl-layout-preview {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.zl-layout-icon {
+    width: 48px;
+    height: 48px;
+    background: #e5e7eb;
+    border-radius: 8px;
+    position: relative;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+}
+
+.zl-layout-grid .zl-layout-icon::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    background: linear-gradient(90deg, currentColor 30%, transparent 30%, transparent 70%, currentColor 70%),
+                linear-gradient(0deg, currentColor 30%, transparent 30%, transparent 70%, currentColor 70%);
+    opacity: 0.6;
+}
+
+.zl-layout-masonry .zl-layout-icon::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 12px;
+    height: 16px;
+    background: currentColor;
+    opacity: 0.6;
+    border-radius: 2px;
+}
+
+.zl-layout-masonry .zl-layout-icon::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 6px;
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    opacity: 0.6;
+    border-radius: 2px;
+}
+
+.zl-layout-list .zl-layout-icon::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 6px;
+    right: 6px;
+    height: 8px;
+    background: linear-gradient(90deg, currentColor 40%, transparent 40%);
+    opacity: 0.6;
+    border-radius: 2px;
+}
+
+.zl-layout-list .zl-layout-icon::after {
+    content: '';
+    position: absolute;
+    bottom: 12px;
+    left: 6px;
+    right: 6px;
+    height: 8px;
+    background: linear-gradient(90deg, currentColor 40%, transparent 40%);
+    opacity: 0.6;
+    border-radius: 2px;
+}
+
+.zl-layout-carousel .zl-layout-icon::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 4px;
+    right: 4px;
+    bottom: 8px;
+    background: linear-gradient(90deg, currentColor 25%, transparent 25%, transparent 50%, currentColor 50%, currentColor 75%, transparent 75%);
+    opacity: 0.6;
+    border-radius: 2px;
+}
+
+.zl-layout-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.zl-layout-info strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.zl-layout-info span {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.3;
+}
+
+/* Help Text */
+.zl-help {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 8px 0;
+    line-height: 1.4;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .zl-grid2,
+    .zl-grid3 {
+        grid-template-columns: 1fr;
+    }
+
+    .zl-tabs {
+        flex-wrap: wrap;
+        padding: 8px;
+    }
+
+    .zl-tab {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .zl-checks {
+        grid-template-columns: 1fr;
+    }
+}
